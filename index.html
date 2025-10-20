@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carta para Mi Génesis — Danielito</title>
+  <style>
+    :root{--bg1:#ffecd2;--bg2:#fcb69f;--accent:#ff6584;--text:#2b2b2b}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;overflow:hidden;}
+    body{background:linear-gradient(180deg,var(--bg1),var(--bg2));}
+
+    /* Pantalla bloqueada */
+    .locked-screen{display:flex;align-items:center;justify-content:center;height:100%;background:linear-gradient(180deg,var(--bg1),var(--bg2));}
+    .lock-box{background:rgba(255,255,255,0.9);padding:28px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.12);text-align:center;max-width:420px}
+    .lock-box h1{margin:0 0 8px;font-size:20px;color:var(--text)}
+    .lock-box input{width:100%;padding:10px;border-radius:8px;border:1px solid #eee;margin-top:10px;font-size:16px}
+    .btn{margin-top:12px;padding:10px 14px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),#ff9bb8);color:white;font-weight:600;cursor:pointer}
+
+    /* App principal */
+    #app{display:none;height:100%;overflow:hidden;position:relative}
+    .scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:20px;transition:opacity 800ms ease, transform 800ms ease;opacity:0;transform:translateY(18px)}
+    .scene.active{opacity:1;transform:translateY(0)}
+
+    .card{background:rgba(255,255,255,0.7);backdrop-filter: blur(6px);padding:16px;border-radius:18px;max-width:95%;width:100%;box-shadow:0 12px 40px rgba(0,0,0,0.12);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+    .card img{max-width:90%;border-radius:14px;margin-bottom:14px;}
+
+    h1.title{font-size:34px;color:var(--accent);margin-bottom:10px;text-shadow:1px 1px 3px rgba(0,0,0,0.2)}
+    h2{margin:0 0 6px;font-size:24px;color:var(--text)}
+    p.lead{margin:0 0 8px;font-size:18px;line-height:1.4;color:var(--text)}
+
+    /* Fondo atardecer y girasoles */
+    .bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
+    .sun{position:absolute;left:50%;top:25%;transform:translateX(-50%);width:420px;height:420px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6d6 0%,#ffd9a8 30%,#ffb6a2 70%,#ff9bb8 100%);filter:blur(6px);opacity:0.9}
+    .horizon{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,transparent 0%, rgba(255,240,230,0.9) 50%, rgba(255,230,220,1) 100%)}
+    .sunflower{position:absolute;bottom:-10px;right:6%;width:180px;transform:translateY(12px) rotate(-6deg)}
+    .sunflower.left{left:6%;right:auto;transform:translateY(12px) rotate(6deg)}
+
+    /* corazones */
+    .heart{position:absolute;width:22px;height:22px;border-radius:6px;background:var(--accent);opacity:0.9;animation:float 6s linear infinite}
+    @keyframes float{0%{transform:translateY(0) scale(1)}50%{transform:translateY(-26px) scale(1.05)}100%{transform:translateY(0) scale(1)}}
+
+    /* Flechas laterales */
+    .arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.7);border-radius:50%;padding:12px;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,0.2);font-size:22px;color:var(--accent);}
+    .arrow.left{left:12px;}
+    .arrow.right{right:12px;}
+
+    /* Barra de progreso */
+    .progress{position:fixed;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--accent),#ffc0d0);transform-origin:left;width:0}
+
+    @media (orientation: landscape){
+      h1.title{font-size:28px;}
+      p.lead{font-size:16px;}
+      .card{padding:14px;}
+      .arrow{padding:10px;}
+    }
+  </style>
+</head>
+<body>
+
+<div id="lock" class="locked-screen">
+  <div class="lock-box">
+    <h1>Carta protegida nyheh</h1>
+    <div>wuarwuaruwar</div>
+    <input id="pw" placeholder="Contraseña" aria-label="Contraseña" />
+    <button id="unlock" class="btn">Abrir carta</button>
+    <div class="edit-hint">Contraseña proporcionada por Daniel</div>
+  </div>
+</div>
+
+<div id="app">
+  <div class="bg">
+    <div class="sun"></div>
+    <div class="horizon"></div>
+    <svg class="sunflower left" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><g transform="translate(100,100)"><circle r="28" fill="#7a3b00" /><circle r="60" fill="#ffd05b" /></g></svg>
+    <svg class="sunflower" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><g transform="translate(100,100)"><circle r="28" fill="#7a3b00" /><circle r="60" fill="#ffd05b" /></g></svg>
+  </div>
+
+  <div id="scene-1" class="scene active">
+    <div class="card">
+      <h1 class="title">Mi Génesis</h1>
+      <img src="semi.png" width="200" height="150" alt="Imagen Romántica">
+      <p class="lead">La razón por la que aveces sigo en el trabajo por que aveces si ya he dicho gatito no.</p>
+    </div>
+  </div>
+
+  <div id="scene-2" class="scene">
+    <div class="card">
+      <h2>Para ti</h2>
+      <p class="lead">Eres mi mar en calma y mi tempestad suave; un poema que camina y a veces me roba el aliento.</p>
+    </div>
+  </div>
+
+  <div id="scene-3" class="scene">
+    <div class="card">
+      <h2>Todio</h2>
+      <p class="lead">Me haces reír cuando menos me lo espero — y sí, aunque sea el culpable de mis propios sufrimientos.</p>
+    </div>
+  </div>
+
+  <div id="scene-4" class="scene">
+    <div class="card">
+      <h2>Promesa</h2>
+      <p class="lead">Prometo contar los días hasta verte otra vez. Mientras tanto, te envío este anocheser y todo mi cariño. Sin importar la distancia :3</p>
+      <p style="margin-top:10px;font-weight:700">Con amor,<br>Danielito</p>
+    </div>
+  </div>
+
+  <div class="arrow left" id="prev">◀</div>
+  <div class="arrow right" id="next">▶</div>
+  <div id="progress" class="progress"></div>
+  <audio id="bg-audio" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+const PASSWORD = '24abril';
+const scenes = document.querySelectorAll('.scene');
+let idx=0;
+const progress=document.getElementById('progress');
+function show(i){scenes.forEach((s,si)=>{s.classList.toggle('active',si===i)});idx=i;progress.style.width=((idx+1)/scenes.length)*100+'%';}
+document.getElementById('next').onclick=()=>{if(idx<scenes.length-1)show(idx+1)};
+document.getElementById('prev').onclick=()=>{if(idx>0)show(idx-1)};
+const lock=document.getElementById('lock');const app=document.getElementById('app');const audio=document.getElementById('bg-audio');
+document.getElementById('unlock').onclick=()=>{if(document.getElementById('pw').value.trim()===PASSWORD){lock.style.display='none';app.style.display='block';audio.play().catch(()=>{});}else alert('Contraseña incorrecta');};
+</script>
+</body>
+</html>
